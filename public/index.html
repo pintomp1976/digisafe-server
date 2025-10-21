@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiSafe - Raising Digital Citizens in South Africa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#10b981',
+                        dark: '#1f2937',
+                        orange: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(30, 64, 175, 0.2);
+        }
+        .premium-hover {
+            transition: all 0.3s ease;
+        }
+        .premium-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(30, 64, 175, 0.3);
+            border-color: #1e40af;
+        }
+        .upgrade-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .upgrade-link:hover {
+            color: #1e40af !important;
+            text-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+        }
+        .upgrade-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #1e40af;
+            transition: width 0.3s ease;
+        }
+        .upgrade-link:hover:after {
+            width: 100%;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sa-flag {
+            background: linear-gradient(to right, #007749 0%, #007749 16.66%, #FFB612 16.66%, #FFB612 33.33%, #DE3831 33.33%, #DE3831 50%, #002395 50%, #002395 66.66%, #000000 66.66%, #000000 83.33%, #FFFFFF 83.33%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <svg class="w-10 h-10 mr-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shield background -->
+                            <defs>
+                                <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Shield shape -->
+                            <path d="M50 10 L20 25 L20 55 Q20 75 50 90 Q80 75 80 55 L80 25 Z" 
+                                  fill="url(#shieldGradient)" 
+                                  stroke="#1e40af" 
+                                  stroke-width="2"/>
+                            
+                            <!-- Child figure -->
+                            <circle cx="50" cy="40" r="8" fill="#ffffff"/>
+                            <path d="M35 55 Q35 50 50 50 Q65 50 65 55 L65 70 L35 70 Z" fill="#ffffff"/>
+                            
+                            <!-- Heart symbol -->
+                            <path d="M45 30 Q45 27 47.5 27 Q50 27 50 30 Q50 27 52.5 27 Q55 27 55 30 Q55 35 50 38 Q45 35 45 30 Z" fill="#f97316"/>
+                        </svg>
+                        <div>
+                            <h1 class="text-2xl font-bold text-primary">DigiSafe</h1>
+                            <p class="text-xs text-gray-600 -mt-1">Your Trusted Digital Partner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#programs" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Programs</a>
+                        <a href="#assessment" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Assessment</a>
+                        <a href="#resources" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Resources</a>
+                        <a href="#community" class="nav-link text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Community</a>
+                        <a href="#contact" class="bg-accent text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-green-600 transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block text-gray-700 hover:text-primary px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#programs" class="block text-gray-700 hover:text-primary px-3 py-2 rounded-md text-base font-medium">Programs</a>
+                <a href="#assessment" class="block text-gray-700 hover:text-primary px-3 py-2 rounded-md text-base font-medium">Assessment</a>
+                <a href="#resources" class="block text-gray-700 hover:text-primary px-3 py-2 rounded-md text-base font-medium">Resources</a>
+                <a href="#community" class="block text-gray-700 hover:text-primary px-3 py-2 rounded-md text-base font-medium">Community</a>
+                <a href="#contact" class="block bg-accent text-white px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center fade-in">
+                <div class="flex justify-center items-center mb-6">
+                    <svg class="w-12 h-8 mr-4" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- South African Flag -->
+                        <rect width="300" height="200" fill="#002395"/>
+                        <polygon points="0,0 0,200 100,100" fill="#000000"/>
+                        <polygon points="0,0 0,80 240,80 300,40 300,0" fill="#DE3831"/>
+                        <polygon points="0,120 0,200 240,200 300,160 300,120 240,120" fill="#DE3831"/>
+                        <polygon points="0,80 0,120 240,120 240,80" fill="#FFFFFF"/>
+                        <polygon points="20,80 20,120 220,120 220,80" fill="#007749"/>
+                        <polygon points="0,40 0,160 80,100" fill="#FFB612"/>
+                        <polygon points="20,60 20,140 60,100" fill="#FFFFFF"/>
+                    </svg>
+                    <span class="text-blue-200 text-lg font-semibold">Proudly South African</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Raising Digital Citizens
+                    <span class="block text-blue-200">in South Africa</span>
+                </h1>
+                <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    Expert guidance, community support, and practical tools to help your children thrive safely in the digital world. Building responsible digital citizens for Mzansi's future.
+                </p>
+                <div class="space-x-4">
+                    <button onclick="scrollToSection('programs')" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Start Learning
+                    </button>
+                    <button onclick="scrollToSection('assessment')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                        Take Assessment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Stats -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl font-bold text-primary mb-2">85%</div>
+                    <div class="text-gray-600">SA Children Online Daily</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-accent mb-2">12+</div>
+                    <div class="text-gray-600">Years Expert Experience</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-orange mb-2">5000+</div>
+                    <div class="text-gray-600">Families Supported</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold text-secondary mb-2">24/7</div>
+                    <div class="text-gray-600">Community Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Digital Citizenship Programs</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Age-appropriate programs designed for South African families to navigate the digital world safely</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Program 1 -->
+                <div class="card-hover bg-white p-6 rounded-xl border">
+                    <div class="text-4xl mb-4">👶</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Little Explorers (Ages 3-6)</h3>
+                    <p class="text-gray-600 mb-4">Introduction to technology through play-based learning. Screen time management and basic digital safety for toddlers.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Safe first device experiences</li>
+                        <li>• Educational app recommendations</li>
+                        <li>• Parent guidance sessions</li>
+                    </ul>
+                    <button onclick="showProgramDetails('toddlers')" class="text-primary font-semibold hover:text-blue-800">Learn More →</button>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="card-hover bg-white p-6 rounded-xl border">
+                    <div class="text-4xl mb-4">🎒</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Smart Scholars (Ages 7-12)</h3>
+                    <p class="text-gray-600 mb-4">Building digital literacy skills for primary school learners. Online research, cyberbullying prevention, and digital etiquette.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Internet safety fundamentals</li>
+                        <li>• Password creation & management</li>
+                        <li>• Identifying reliable sources</li>
+                    </ul>
+                    <button onclick="showProgramDetails('scholars')" class="text-primary font-semibold hover:text-blue-800">Learn More →</button>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="card-hover bg-white p-6 rounded-xl border">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Digital Leaders (Ages 13-18)</h3>
+                    <p class="text-gray-600 mb-4">Advanced digital citizenship for teens. Social media responsibility, digital footprints, and online reputation management.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Social media best practices</li>
+                        <li>• Digital footprint awareness</li>
+                        <li>• Peer mentoring opportunities</li>
+                    </ul>
+                    <button onclick="showProgramDetails('leaders')" class="text-primary font-semibold hover:text-blue-800">Learn More →</button>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="card-hover bg-white p-6 rounded-xl border">
+                    <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Family Connect</h3>
+                    <p class="text-gray-600 mb-4">Whole-family approach to digital wellness. Communication strategies and creating healthy digital boundaries at home.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Family digital agreements</li>
+                        <li>• Screen time balance</li>
+                        <li>• Open communication tools</li>
+                    </ul>
+                    <button class="text-primary font-semibold hover:text-blue-800">Learn More →</button>
+                </div>
+
+                <!-- Program 5 -->
+                <div class="card-hover bg-white p-6 rounded-xl border">
+                    <div class="text-4xl mb-4">🏫</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">School Partnerships</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive digital citizenship curriculum for South African schools. Teacher training and student workshops.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Curriculum integration</li>
+                        <li>• Teacher professional development</li>
+                        <li>• Student leadership programs</li>
+                    </ul>
+                    <button class="text-primary font-semibold hover:text-blue-800">Learn More →</button>
+                </div>
+
+                <!-- Program 6 -->
+                <div class="card-hover bg-white p-6 rounded-xl border">
+                    <div class="text-4xl mb-4">🌍</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Community Outreach</h3>
+                    <p class="text-gray-600 mb-4">Bringing digital literacy to underserved communities across South Africa. Mobile workshops and community centers.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Mobile digital labs</li>
+                        <li>• Community leader training</li>
+                        <li>• Multilingual resources</li>
+                    </ul>
+                    <button class="text-primary font-semibold hover:text-blue-800">Learn More →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Section -->
+    <section id="assessment" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Digital Maturity Assessment</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get personalized recommendations for your entire family with our comprehensive digital citizenship assessment</p>
+            </div>
+            
+            <!-- Assessment Overview -->
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">How It Works</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-4 text-sm font-bold">1</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Take the Assessment</h4>
+                                <p class="text-gray-600">Complete our 15-minute questionnaire for each family member (children, parents, grandparents)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center mr-4 text-sm font-bold">2</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">AI Analysis</h4>
+                                <p class="text-gray-600">Our system analyzes digital maturity levels and identifies specific needs and risks</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-secondary text-white rounded-full flex items-center justify-center mr-4 text-sm font-bold">3</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Personalized Report</h4>
+                                <p class="text-gray-600">Receive detailed recommendations, action plans, and resource suggestions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-primary to-secondary p-8 rounded-2xl text-white">
+                    <h3 class="text-2xl font-bold mb-4">🎯 What You'll Discover</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-sm">✓</span>
+                            <span>Digital maturity level for each family member</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-sm">✓</span>
+                            <span>Specific risks and vulnerabilities</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-sm">✓</span>
+                            <span>Age-appropriate learning paths</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-sm">✓</span>
+                            <span>Family communication strategies</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-sm">✓</span>
+                            <span>Recommended tools and resources</span>
+                        </li>
+                    </ul>
+                    <button onclick="startAssessment()" class="mt-6 bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors w-full">
+                        Start Free Assessment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Assessment Types -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="text-4xl mb-4">👶</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Children (3-17)</h3>
+                    <p class="text-gray-600 mb-4">Age-appropriate questions covering screen time, online behavior, and digital skills</p>
+                    <div class="text-sm text-gray-500">15-20 questions • 10 minutes</div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Parents (18-65)</h3>
+                    <p class="text-gray-600 mb-4">Parenting strategies, digital literacy, and family communication assessment</p>
+                    <div class="text-sm text-gray-500">25-30 questions • 15 minutes</div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl text-center">
+                    <div class="text-4xl mb-4">👴</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Elderly (65+)</h3>
+                    <p class="text-gray-600 mb-4">Digital safety, scam awareness, and technology comfort level evaluation</p>
+                    <div class="text-sm text-gray-500">20-25 questions • 12 minutes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monetization Options -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Premium Guides & Resources</h2>
+                <p class="text-xl text-gray-600">Expert-crafted guides and tools for specific digital parenting challenges</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Premium Guide 1 -->
+                <div class="premium-hover bg-white p-6 rounded-xl shadow-sm border-2 border-transparent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-3xl">📱</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">One-time</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Screen Time Mastery Guide</h3>
+                    <p class="text-gray-600 mb-4">Complete blueprint for managing screen time across all ages with practical schedules and enforcement strategies.</p>
+                    <div class="space-y-2 mb-4 text-sm text-gray-600">
+                        <div>• Age-specific screen time charts</div>
+                        <div>• 20+ enforcement techniques</div>
+                        <div>• Family contract templates</div>
+                        <div>• Troubleshooting guide</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-2xl font-bold text-primary">R149</div>
+                        <button onclick="purchaseGuide('screen-time', 149)" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 hover:shadow-lg transition-all duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Guide 2 -->
+                <div class="premium-hover bg-white p-6 rounded-xl shadow-sm border-2 border-transparent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-3xl">🛡️</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">One-time</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Cyberbullying Response Kit</h3>
+                    <p class="text-gray-600 mb-4">Step-by-step action plan for preventing, identifying, and responding to cyberbullying incidents.</p>
+                    <div class="space-y-2 mb-4 text-sm text-gray-600">
+                        <div>• Early warning signs checklist</div>
+                        <div>• Evidence collection guide</div>
+                        <div>• School communication templates</div>
+                        <div>• Recovery support strategies</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-2xl font-bold text-primary">R199</div>
+                        <button onclick="purchaseGuide('cyberbullying', 199)" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 hover:shadow-lg transition-all duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Guide 3 -->
+                <div class="premium-hover bg-white p-6 rounded-xl shadow-sm border-2 border-transparent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-3xl">💬</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">One-time</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Social Media Safety Playbook</h3>
+                    <p class="text-gray-600 mb-4">Platform-specific safety guides for TikTok, Instagram, WhatsApp, and more popular among SA teens.</p>
+                    <div class="space-y-2 mb-4 text-sm text-gray-600">
+                        <div>• Privacy settings walkthroughs</div>
+                        <div>• Red flag identification</div>
+                        <div>• Conversation starters</div>
+                        <div>• Platform monitoring tools</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-2xl font-bold text-primary">R179</div>
+                        <button onclick="purchaseGuide('social-media', 179)" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 hover:shadow-lg transition-all duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Guide 4 -->
+                <div class="premium-hover bg-white p-6 rounded-xl shadow-sm border-2 border-transparent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-3xl">👴</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">One-time</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Senior Digital Safety Guide</h3>
+                    <p class="text-gray-600 mb-4">Protecting elderly family members from online scams, fraud, and digital exploitation.</p>
+                    <div class="space-y-2 mb-4 text-sm text-gray-600">
+                        <div>• Common scam identification</div>
+                        <div>• Safe banking practices</div>
+                        <div>• Family monitoring setup</div>
+                        <div>• Emergency response plan</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-2xl font-bold text-primary">R129</div>
+                        <button onclick="purchaseGuide('senior-safety', 129)" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 hover:shadow-lg transition-all duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Guide 5 -->
+                <div class="premium-hover bg-white p-6 rounded-xl shadow-sm border-2 border-transparent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-3xl">🎮</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">One-time</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Gaming Safety Handbook</h3>
+                    <p class="text-gray-600 mb-4">Navigate online gaming safely with parental controls, communication guidelines, and addiction prevention.</p>
+                    <div class="space-y-2 mb-4 text-sm text-gray-600">
+                        <div>• Platform parental controls</div>
+                        <div>• Healthy gaming schedules</div>
+                        <div>• Online stranger safety</div>
+                        <div>• Addiction warning signs</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-2xl font-bold text-primary">R129</div>
+                        <button onclick="purchaseGuide('gaming-safety', 159)" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-800 hover:shadow-lg transition-all duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bundle Offer -->
+                <div class="premium-hover bg-gradient-to-br from-orange to-red-500 p-6 rounded-xl text-white relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-gray-900 px-4 py-1 rounded-full text-sm font-bold">
+                        BEST VALUE
+                    </div>
+                    <div class="text-3xl mb-4">📚</div>
+                    <h3 class="text-xl font-semibold mb-2">Complete Family Bundle</h3>
+                    <p class="mb-4 text-orange-100">All 5 premium guides plus exclusive bonus content and lifetime updates.</p>
+                    <div class="space-y-2 mb-4 text-sm text-orange-100">
+                        <div>• All 5 premium guides</div>
+                        <div>• Bonus: Crisis response checklist</div>
+                        <div>• Lifetime updates included</div>
+                        <div>• Priority email support</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-sm line-through text-orange-200">R815</div>
+                            <div class="text-2xl font-bold">R499</div>
+                        </div>
+                        <button onclick="purchaseGuide('complete-bundle', 499)" class="bg-white text-orange-600 px-4 py-2 rounded-lg hover:bg-gray-100 hover:shadow-lg transition-all duration-300 font-semibold">
+                            Save R316
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Free Resources for SA Families</h2>
+                <p class="text-xl text-gray-600">Practical tools and guides to support your family's digital journey</p>
+            </div>
+            
+            <!-- Free Resources Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Free Resource 1 -->
+                <div class="hover-lift bg-gray-50 p-6 rounded-xl border-2 border-transparent hover:border-accent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center text-xl">📚</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">FREE</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Basic Parent Guide</h3>
+                    <p class="text-gray-600 mb-4">Essential digital safety tips and age-appropriate screen time guidelines for South African families.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Screen time basics (5 pages)</li>
+                        <li>• Simple safety checklist</li>
+                        <li>• Emergency contacts</li>
+                    </ul>
+                    <button onclick="downloadFreeResource('basic-guide')" class="w-full bg-accent text-white py-2 px-4 rounded-lg hover:bg-green-700 hover:shadow-lg transition-all duration-300 mb-3">
+                        Download Free
+                    </button>
+                    <div class="text-center">
+                        <button onclick="showUpgrade('parent-guide')" class="upgrade-link text-primary text-sm font-semibold">
+                            Want the complete 50-page guide? Upgrade →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Free Resource 2 -->
+                <div class="hover-lift bg-gray-50 p-6 rounded-xl border-2 border-transparent hover:border-accent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center text-xl">🎮</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">FREE</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Family Agreement Template</h3>
+                    <p class="text-gray-600 mb-4">Simple one-page template to create digital rules and boundaries for your household.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• Basic template (1 page)</li>
+                        <li>• Simple rules framework</li>
+                        <li>• Signature section</li>
+                    </ul>
+                    <button onclick="downloadFreeResource('family-agreement')" class="w-full bg-accent text-white py-2 px-4 rounded-lg hover:bg-green-700 hover:shadow-lg transition-all duration-300 mb-3">
+                        Download Free
+                    </button>
+                    <div class="text-center">
+                        <button onclick="showUpgrade('family-toolkit')" class="upgrade-link text-primary text-sm font-semibold">
+                            Get 15+ customizable templates? Upgrade →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Free Resource 3 -->
+                <div class="hover-lift bg-gray-50 p-6 rounded-xl border-2 border-transparent hover:border-accent">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center text-xl">⚡</div>
+                        <div class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">FREE</div>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Quick Safety Checklist</h3>
+                    <p class="text-gray-600 mb-4">Essential safety checks you can do in 10 minutes to secure your family's devices.</p>
+                    <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                        <li>• 10-point safety checklist</li>
+                        <li>• Basic privacy settings</li>
+                        <li>• Simple action steps</li>
+                    </ul>
+                    <button onclick="downloadFreeResource('safety-checklist')" class="w-full bg-accent text-white py-2 px-4 rounded-lg hover:bg-green-700 hover:shadow-lg transition-all duration-300 mb-3">
+                        Download Free
+                    </button>
+                    <div class="text-center">
+                        <button onclick="showUpgrade('security-toolkit')" class="upgrade-link text-primary text-sm font-semibold">
+                            Need comprehensive security? Upgrade →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Upgrade Section -->
+            <div class="bg-gradient-to-r from-primary to-secondary p-8 rounded-2xl text-white mb-12">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold mb-4">🚀 Ready for More Comprehensive Protection?</h3>
+                    <p class="text-lg mb-6">Our free resources are just the beginning. Get access to our complete digital safety ecosystem.</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">📖</div>
+                            <h4 class="font-semibold mb-2">Complete Guides</h4>
+                            <p class="text-sm text-blue-100">50+ page comprehensive guides vs. basic 5-page summaries</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">🛠️</div>
+                            <h4 class="font-semibold mb-2">Advanced Tools</h4>
+                            <p class="text-sm text-blue-100">Interactive calculators, planners, and monitoring tools</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">👨‍👩‍👧‍👦</div>
+                            <h4 class="font-semibold mb-2">Expert Support</h4>
+                            <p class="text-sm text-blue-100">Direct access to digital parenting experts</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <button onclick="scrollToSection('programs')" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            View Premium Guides
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Free Resource -->
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-900">🇿🇦 Featured: SA Digital Safety Starter Pack</h3>
+                    <p class="text-gray-600">Our most popular free resource - a comprehensive introduction to digital safety for South African families.</p>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-gray-900 mb-3">What's Included (FREE):</h4>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center"><span class="text-accent mr-2">✓</span> 15-page SA Digital Safety Guide</li>
+                            <li class="flex items-center"><span class="text-accent mr-2">✓</span> Local emergency contacts</li>
+                            <li class="flex items-center"><span class="text-accent mr-2">✓</span> Basic parental controls setup</li>
+                            <li class="flex items-center"><span class="text-accent mr-2">✓</span> Age-appropriate conversation starters</li>
+                            <li class="flex items-center"><span class="text-accent mr-2">✓</span> Weekly email tips (first month)</li>
+                        </ul>
+                        
+
+                    </div>
+                    
+                    <button onclick="downloadStarterPack()" class="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                        Download Free Starter Pack
+                    </button>
+                </div>
+
+                <!-- Simple Call to Action -->
+                <div class="bg-gradient-to-br from-primary to-secondary p-8 rounded-2xl text-white text-center">
+                    <h3 class="text-2xl font-bold mb-4">Ready for More?</h3>
+                    <p class="text-blue-100 mb-6">Get access to our complete collection of premium guides and resources.</p>
+                    <button onclick="scrollToSection('programs')" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        View Premium Guides
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Discussion Forum Section -->
+    <section id="community" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Parent Community Forum</h2>
+                <p class="text-xl text-gray-600">Connect with other SA parents in real-time discussions</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Forum Interface -->
+                <div class="lg:col-span-2">
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl">
+                        <!-- Forum Header -->
+                        <div class="bg-primary text-white p-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-4"></div>
+                                <span class="font-semibold">#general-parenting</span>
+                            </div>
+                            <div class="flex items-center text-sm">
+                                <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                                <span>247 parents online</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Channel List -->
+                        <div class="flex">
+                            <div class="w-48 bg-gray-800 text-gray-300 p-4">
+                                <h4 class="text-white font-semibold mb-3 text-sm">CHANNELS</h4>
+                                <div class="space-y-1 text-sm">
+                                    <div class="flex items-center p-2 bg-gray-700 rounded text-white">
+                                        <span class="mr-2">#</span>general-parenting
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>screen-time-help
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>cyberbullying-support
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>teen-social-media
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>gaming-concerns
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>sa-specific-issues
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>gauteng-parents
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>western-cape-parents
+                                    </div>
+                                    <div class="flex items-center p-2 hover:bg-gray-700 rounded cursor-pointer">
+                                        <span class="mr-2">#</span>kwazulu-natal-parents
+                                    </div>
+                                </div>
+                                
+                                <h4 class="text-white font-semibold mb-3 mt-6 text-sm">ONLINE NOW</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center">
+                                        <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-xs mr-2">S</div>
+                                        <span>Sarah_JHB</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-xs mr-2">M</div>
+                                        <span>Mike_CPT</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-xs mr-2">T</div>
+                                        <span>Thandi_DBN</span>
+                                    </div>
+                                    <div class="text-gray-400 text-xs">+244 more</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Area -->
+                            <div class="flex-1 flex flex-col">
+                                <!-- Messages -->
+                                <div class="flex-1 p-4 space-y-4 bg-gray-50 max-h-96 overflow-y-auto">
+                                    <!-- Message 1 -->
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-semibold">S</div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-1">
+                                                <span class="font-semibold text-gray-900">Sarah_JHB</span>
+                                                <span class="text-xs text-gray-500">Today at 2:34 PM</span>
+                                            </div>
+                                            <p class="text-gray-700">Hi everyone! My 14-year-old wants to join TikTok. Any advice on privacy settings for SA teens? 🇿🇦</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Message 2 -->
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-semibold">M</div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-1">
+                                                <span class="font-semibold text-gray-900">Mike_CPT</span>
+                                                <span class="text-xs text-gray-500">Today at 2:36 PM</span>
+                                            </div>
+                                            <p class="text-gray-700">@Sarah_JHB Definitely set the account to private first! I can share the step-by-step guide I used with my daughter.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Message 3 -->
+                                    <div class="flex items-start space-x-3">
+                                        <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-semibold">T</div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-1">
+                                                <span class="font-semibold text-gray-900">Thandi_DBN</span>
+                                                <span class="text-xs text-gray-500">Today at 2:38 PM</span>
+                                            </div>
+                                            <p class="text-gray-700">Also check the "Who can contact me" settings. I learned this the hard way when my son got messages from strangers 😰</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Expert Message -->
+                                    <div class="flex items-start space-x-3 bg-blue-50 p-3 rounded-lg">
+                                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">E</div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center space-x-2 mb-1">
+                                                <span class="font-semibold text-primary">DigiSafe_Expert</span>
+                                                <span class="bg-primary text-white px-2 py-1 rounded text-xs">EXPERT</span>
+                                                <span class="text-xs text-gray-500">Today at 2:40 PM</span>
+                                            </div>
+                                            <p class="text-gray-700">Great discussion! Here's our SA-specific TikTok safety checklist: <span class="text-primary underline cursor-pointer">digisafe.co.za/tiktok-guide</span> 📋</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Subscription Required Message -->
+                                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg text-center">
+                                        <div class="text-2xl mb-2">🔒</div>
+                                        <h4 class="font-semibold text-gray-900 mb-2">Community Access Required</h4>
+                                        <p class="text-gray-600 text-sm mb-3">Subscribe to join the conversation and connect with other SA parents</p>
+                                        <button onclick="joinCommunity()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                            Join Community - R49/month
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Message Input (Disabled) -->
+                                <div class="p-4 bg-white border-t">
+                                    <div class="flex items-center space-x-3">
+                                        <input type="text" placeholder="Subscribe to join the conversation..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" disabled>
+                                        <button class="bg-gray-400 text-white px-4 py-2 rounded-lg cursor-not-allowed" disabled>
+                                            Send
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">Join the community to participate in discussions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Community Info -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-xl text-white">
+                        <h3 class="text-xl font-bold mb-4">🇿🇦 SA Parent Community</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center">
+                                <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-xs">✓</span>
+                                <span>Real-time discussions</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-xs">✓</span>
+                                <span>Expert moderators online</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-xs">✓</span>
+                                <span>Location-based groups</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-xs">✓</span>
+                                <span>Safe, moderated environment</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-6 h-6 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3 text-xs">✓</span>
+                                <span>24/7 peer support network</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 mb-4 text-center">
+                            <div class="text-2xl font-bold">R49/month</div>
+                            <div class="text-sm text-blue-200">Cancel anytime • 7-day free trial</div>
+                        </div>
+                        <button onclick="joinCommunity()" class="w-full bg-white text-primary py-3 px-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Join Community
+                        </button>
+                    </div>
+                    
+                    <!-- Popular Channels -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-gray-900 mb-4">🔥 Popular Channels</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">#screen-time-help</span>
+                                <span class="text-gray-500">89 online</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">#teen-social-media</span>
+                                <span class="text-gray-500">67 online</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">#gauteng-parents</span>
+                                <span class="text-gray-500">52 online</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">#cyberbullying-support</span>
+                                <span class="text-gray-500">45 online</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">#western-cape-parents</span>
+                                <span class="text-gray-500">41 online</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-700">#gaming-concerns</span>
+                                <span class="text-gray-500">38 online</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Community Guidelines -->
+                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
+                        <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                            <span class="mr-2">📋</span>Community Guidelines
+                        </h4>
+                        <ul class="text-sm text-gray-700 space-y-1">
+                            <li>• Be respectful and supportive</li>
+                            <li>• No personal information sharing</li>
+                            <li>• Expert advice available 9AM-5PM</li>
+                            <li>• Report inappropriate content</li>
+                            <li>• Location-based groups available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600">Ready to start your family's digital citizenship journey?</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Send us a message</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Parent/Guardian Name</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Children's Ages</label>
+                                <input type="text" placeholder="e.g., 8, 12, 15" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option>Select Province</option>
+                                <option>Gauteng</option>
+                                <option>Western Cape</option>
+                                <option>KwaZulu-Natal</option>
+                                <option>Eastern Cape</option>
+                                <option>Limpopo</option>
+                                <option>Mpumalanga</option>
+                                <option>North West</option>
+                                <option>Northern Cape</option>
+                                <option>Free State</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">How can we help?</label>
+                            <textarea rows="4" required placeholder="Tell us about your digital parenting challenges or questions..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mr-4">📧</div>
+                                <div>
+                                    <div class="font-semibold text-gray-900">Email</div>
+                                    <div class="text-gray-600">hello@digisafe.co.za</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center mr-4">📞</div>
+                                <div>
+                                    <div class="font-semibold text-gray-900">Phone</div>
+                                    <div class="text-gray-600">+27 11 DIGISAFE (344-4723)</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center mr-4">📍</div>
+                                <div>
+                                    <div class="font-semibold text-gray-900">Head Office</div>
+                                    <div class="text-gray-600">123 Digital Avenue<br>Sandton, Johannesburg 2196</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-primary to-secondary p-6 rounded-xl text-white">
+                        <h4 class="text-xl font-bold mb-3">🇿🇦 Proudly South African</h4>
+                        <p class="mb-4">We understand the unique challenges facing South African families in the digital age. Our programs are designed with local context, culture, and needs in mind.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Details Modal -->
+    <div id="program-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div id="modal-content">
+                    <!-- Content will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 mr-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="footerShieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#10b981;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 10 L20 25 L20 55 Q20 75 50 90 Q80 75 80 55 L80 25 Z" 
+                                  fill="url(#footerShieldGradient)" 
+                                  stroke="#3b82f6" 
+                                  stroke-width="2"/>
+                            <circle cx="50" cy="40" r="8" fill="#ffffff"/>
+                            <path d="M35 55 Q35 50 50 50 Q65 50 65 55 L65 70 L35 70 Z" fill="#ffffff"/>
+                            <path d="M45 30 Q45 27 47.5 27 Q50 27 50 30 Q50 27 52.5 27 Q55 27 55 30 Q55 35 50 38 Q45 35 45 30 Z" fill="#f97316"/>
+                        </svg>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">DigiSafe</h3>
+                            <p class="text-xs text-gray-400 -mt-1">Your Trusted Digital Partner</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">Raising responsible digital citizens across South Africa through expert guidance and community support.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white">📘</a>
+                        <a href="#" class="text-gray-300 hover:text-white">📷</a>
+                        <a href="#" class="text-gray-300 hover:text-white">🐦</a>
+                        <a href="#" class="text-gray-300 hover:text-white">💼</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Programs</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Little Explorers (3-6)</a></li>
+                        <li><a href="#" class="hover:text-white">Smart Scholars (7-12)</a></li>
+                        <li><a href="#" class="hover:text-white">Digital Leaders (13-18)</a></li>
+                        <li><a href="#" class="hover:text-white">Family Connect</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Parent Guides</a></li>
+                        <li><a href="#" class="hover:text-white">Safety Handbook</a></li>
+                        <li><a href="#" class="hover:text-white">Interactive Tools</a></li>
+                        <li><a href="#" class="hover:text-white">Emergency Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Community Forums</a></li>
+                        <li><a href="#" class="hover:text-white">Expert Consultations</a></li>
+                        <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 DigiSafe South Africa. All rights reserved. | Empowering families across Mzansi 🇿🇦</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Community subscription status
+        let isSubscribed = false;
+        let userProfile = null;
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Community join function
+        function joinCommunity() {
+            if (confirm('Join the DigiSafe Parent Community for R49/month!\n\nYou\'ll get:\n• Access to real-time parent discussions\n• Expert moderators available daily\n• Location-based parent groups (Gauteng, Western Cape, etc.)\n• SA-specific digital parenting advice\n• Safe, moderated environment\n• 24/7 peer support network\n\nClick OK to proceed to registration and secure payment. Cancel anytime!')) {
+                showSubscriptionForm();
+            }
+        }
+
+        // Show subscription form
+        function showSubscriptionForm() {
+            const modal = document.getElementById('program-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">Join DigiSafe Community</h2>
+                        <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-primary to-secondary p-6 rounded-xl text-white mb-6">
+                        <h3 class="text-xl font-bold mb-4">🇿🇦 SA Parent Community Access</h3>
+                        <div class="text-2xl font-bold mb-2">R49/month</div>
+                        <div class="text-sm text-blue-200 mb-4">Cancel anytime • 7-day free trial • Powered by PayFast</div>
+                        <ul class="text-sm space-y-2">
+                            <li>✓ Real-time chat with SA parents</li>
+                            <li>✓ Location-based parent groups</li>
+                            <li>✓ Expert moderators online daily</li>
+                            <li>✓ Private messaging</li>
+                            <li>✓ Resource sharing</li>
+                        </ul>
+                        <div class="mt-4 pt-4 border-t border-blue-300 border-opacity-30">
+                            <div class="flex items-center justify-between text-xs text-blue-200">
+                                <span>Secure payments by</span>
+                                <div class="bg-white bg-opacity-20 px-2 py-1 rounded">
+                                    <span class="font-semibold">PayFast</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="subscription-form" class="space-y-4">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Parent Name</label>
+                                <input type="text" id="parent-name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
+                                <input type="text" id="display-name" required placeholder="e.g., Sarah_JHB" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                                <select id="province" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <option value="">Select Province</option>
+                                    <option value="gauteng">Gauteng</option>
+                                    <option value="western-cape">Western Cape</option>
+                                    <option value="kwazulu-natal">KwaZulu-Natal</option>
+                                    <option value="eastern-cape">Eastern Cape</option>
+                                    <option value="limpopo">Limpopo</option>
+                                    <option value="mpumalanga">Mpumalanga</option>
+                                    <option value="north-west">North West</option>
+                                    <option value="northern-cape">Northern Cape</option>
+                                    <option value="free-state">Free State</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">City/Town</label>
+                                <input type="text" id="city" required placeholder="e.g., Johannesburg" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Children's Ages</label>
+                            <input type="text" id="children-ages" placeholder="e.g., 8, 12, 15" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-900 mb-2 flex items-center">
+                                <span class="mr-2">🔒</span>Secure PayFast Payment
+                            </h4>
+                            <p class="text-sm text-gray-600 mb-3">Payment processed securely through PayFast - South Africa's leading payment gateway. Supports all major SA banks and payment methods.</p>
+                            <div class="flex items-center justify-center space-x-4 py-3">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCA0MCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjI0IiByeD0iNCIgZmlsbD0iIzAwNTFBNSIvPgo8dGV4dCB4PSI1IiB5PSIxNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjgiIGZpbGw9IndoaXRlIj5WSVNBPC90ZXh0Pgo8L3N2Zz4K" alt="Visa" class="h-6">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCA0MCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjI0IiByeD0iNCIgZmlsbD0iI0VCMDAxQiIvPgo8Y2lyY2xlIGN4PSIxNSIgY3k9IjEyIiByPSI3IiBmaWxsPSIjRkY1RjAwIiBmaWxsLW9wYWNpdHk9IjAuNyIvPgo8Y2lyY2xlIGN4PSIyNSIgY3k9IjEyIiByPSI3IiBmaWxsPSIjRkY1RjAwIiBmaWxsLW9wYWNpdHk9IjAuNyIvPgo8L3N2Zz4K" alt="Mastercard" class="h-6">
+                                <span class="text-sm text-gray-600">+ EFT, SnapScan, Zapper</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" required class="mr-2">
+                            <label for="terms" class="text-sm text-gray-600">I agree to the Terms of Service and Community Guidelines</label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Continue to PayFast Checkout
+                        </button>
+                        <p class="text-xs text-gray-500 text-center">Secure payment via PayFast • Cancel anytime • 7-day free trial</p>
+                    </form>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // Handle subscription form
+            document.getElementById('subscription-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                processSubscription();
+            });
+        }
+
+        // Process subscription
+        function processSubscription() {
+            const formData = {
+                parentName: document.getElementById('parent-name').value,
+                displayName: document.getElementById('display-name').value,
+                email: document.getElementById('email').value,
+                province: document.getElementById('province').value,
+                city: document.getElementById('city').value,
+                childrenAges: document.getElementById('children-ages').value
+            };
+
+            // Store user data temporarily
+            sessionStorage.setItem('pendingSubscription', JSON.stringify(formData));
+            
+            // Create PayFast payment form
+            createPayFastForm(formData);
+        }
+
+        // Create PayFast payment form
+        function createPayFastForm(userData) {
+            // PayFast integration parameters
+            const payFastData = {
+                merchant_id: '10000100', // Demo merchant ID
+                merchant_key: '46f0cd694581a', // Demo merchant key
+                amount: '49.00',
+                item_name: 'DigiSafe Community Subscription',
+                item_description: 'Monthly access to SA parent community and expert support',
+                return_url: window.location.href + '?payment=success',
+                cancel_url: window.location.href + '?payment=cancelled',
+                notify_url: 'https://digisafe.co.za/payfast/notify', // Your notify URL
+                name_first: userData.parentName.split(' ')[0],
+                name_last: userData.parentName.split(' ').slice(1).join(' ') || '',
+                email_address: userData.email,
+                m_payment_id: 'DIGISAFE_' + Date.now(),
+                subscription_type: '1', // Recurring subscription
+                billing_date: new Date().toISOString().split('T')[0],
+                recurring_amount: '49.00',
+                frequency: '3', // Monthly
+                cycles: '0' // Indefinite
+            };
+
+            // Create and submit PayFast form
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = 'https://sandbox.payfast.co.za/eng/process'; // Use sandbox for demo
+            form.target = '_blank';
+
+            // Add all PayFast parameters as hidden inputs
+            Object.keys(payFastData).forEach(key => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = payFastData[key];
+                form.appendChild(input);
+            });
+
+            // Add form to page and submit
+            document.body.appendChild(form);
+            
+            // Show loading message
+            closeProgramModal();
+            alert('Redirecting to PayFast for secure payment processing...\n\nYou\'ll be taken to PayFast\'s secure payment page where you can:\n• Pay with any SA bank card\n• Use EFT/Instant EFT\n• Pay via SnapScan or Zapper\n• Set up recurring monthly payments\n\nAfter successful payment, you\'ll be redirected back to access your community features.');
+            
+            // Submit form to PayFast
+            form.submit();
+            
+            // Remove form after submission
+            setTimeout(() => {
+                document.body.removeChild(form);
+            }, 1000);
+        }
+
+        // Handle PayFast return
+        function handlePayFastReturn() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paymentStatus = urlParams.get('payment');
+            
+            if (paymentStatus === 'success') {
+                // Retrieve stored user data
+                const storedData = sessionStorage.getItem('pendingSubscription');
+                if (storedData) {
+                    const userData = JSON.parse(storedData);
+                    
+                    // Activate subscription
+                    isSubscribed = true;
+                    userProfile = {
+                        ...userData,
+                        joinDate: new Date(),
+                        avatar: userData.displayName.charAt(0).toUpperCase(),
+                        avatarColor: getRandomColor(),
+                        paymentMethod: 'PayFast',
+                        subscriptionId: 'PF_' + Date.now()
+                    };
+                    
+                    // Clear stored data
+                    sessionStorage.removeItem('pendingSubscription');
+                    
+                    // Update UI
+                    updateCommunityUI();
+                    
+                    // Show success message
+                    setTimeout(() => {
+                        alert('🎉 Welcome to the DigiSafe Community!\n\nYour PayFast payment was successful and your subscription is now active.\n\nYou now have access to:\n• Real-time parent discussions\n• Location-based groups\n• Expert moderators\n• Private messaging\n• Resource sharing\n\nScroll down to the Community section to start chatting!');
+                        scrollToSection('community');
+                    }, 500);
+                }
+            } else if (paymentStatus === 'cancelled') {
+                alert('Payment was cancelled. You can try again anytime to join the community.');
+                sessionStorage.removeItem('pendingSubscription');
+            }
+        }
+
+        // Check for PayFast return on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            handlePayFastReturn();
+        });
+
+        // Get random avatar color
+        function getRandomColor() {
+            const colors = ['bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-red-500', 'bg-yellow-500', 'bg-indigo-500', 'bg-pink-500'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Update community UI for subscribed users
+        function updateCommunityUI() {
+            if (isSubscribed && userProfile) {
+                // Enable chat input
+                const chatInput = document.querySelector('#community input[type="text"]');
+                const sendButton = document.querySelector('#community button[disabled]');
+                const joinMessage = document.querySelector('#community .text-xs.text-gray-500');
+                const subscriptionMessage = document.querySelector('#community .bg-yellow-50');
+                
+                if (chatInput) {
+                    chatInput.disabled = false;
+                    chatInput.placeholder = `Message as ${userProfile.displayName}`;
+                }
+                if (sendButton) {
+                    sendButton.disabled = false;
+                    sendButton.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                    sendButton.classList.add('bg-primary', 'hover:bg-blue-700');
+                    sendButton.onclick = sendMessage;
+                }
+                if (joinMessage) {
+                    joinMessage.textContent = `Chatting as ${userProfile.displayName} from ${userProfile.city}, ${userProfile.province}`;
+                }
+                if (subscriptionMessage) {
+                    subscriptionMessage.style.display = 'none';
+                }
+
+                // Update join button
+                const joinButton = document.querySelector('#community button[onclick="joinCommunity()"]');
+                if (joinButton) {
+                    joinButton.textContent = 'Community Settings';
+                    joinButton.onclick = showCommunitySettings;
+                    joinButton.classList.remove('bg-white', 'text-primary');
+                    joinButton.classList.add('bg-green-600', 'text-white');
+                }
+
+                // Add user to online list
+                addUserToOnlineList();
+            }
+        }
+
+        // Add user to online list
+        function addUserToOnlineList() {
+            const onlineList = document.querySelector('#community .space-y-2');
+            if (onlineList && userProfile) {
+                const userElement = document.createElement('div');
+                userElement.className = 'flex items-center';
+                userElement.innerHTML = `
+                    <div class="w-6 h-6 ${userProfile.avatarColor} rounded-full flex items-center justify-center text-xs mr-2 text-white">${userProfile.avatar}</div>
+                    <span>${userProfile.displayName}</span>
+                    <span class="ml-auto text-xs text-green-400">●</span>
+                `;
+                onlineList.insertBefore(userElement, onlineList.lastElementChild);
+            }
+        }
+
+        // Send message function
+        function sendMessage() {
+            if (!isSubscribed) {
+                alert('Please subscribe to join the community chat.');
+                return;
+            }
+
+            const chatInput = document.querySelector('#community input[type="text"]');
+            const message = chatInput.value.trim();
+            
+            if (message) {
+                addMessageToChat(userProfile.displayName, message, userProfile.avatar, userProfile.avatarColor);
+                chatInput.value = '';
+            }
+        }
+
+        // Add message to chat
+        function addMessageToChat(username, message, avatar, avatarColor) {
+            const chatArea = document.querySelector('#community .max-h-96.overflow-y-auto');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'flex items-start space-x-3';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
+            
+            messageElement.innerHTML = `
+                <div class="w-8 h-8 ${avatarColor} rounded-full flex items-center justify-center text-white text-sm font-semibold">${avatar}</div>
+                <div class="flex-1">
+                    <div class="flex items-center space-x-2 mb-1">
+                        <span class="font-semibold text-gray-900">${username}</span>
+                        <span class="text-xs text-gray-500">Today at ${timeString}</span>
+                    </div>
+                    <p class="text-gray-700">${message}</p>
+                </div>
+            `;
+            
+            // Insert before the subscription message if it exists
+            const subscriptionMessage = chatArea.querySelector('.bg-yellow-50');
+            if (subscriptionMessage) {
+                chatArea.insertBefore(messageElement, subscriptionMessage);
+            } else {
+                chatArea.appendChild(messageElement);
+            }
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        // Show community settings
+        function showCommunitySettings() {
+            const modal = document.getElementById('program-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900">Community Settings</h2>
+                        <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-green-50 border border-green-200 p-4 rounded-xl">
+                            <div class="flex items-center mb-2">
+                                <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                                <span class="font-semibold text-green-800">Active Subscription</span>
+                            </div>
+                            <p class="text-green-700">Joined: ${userProfile.joinDate.toLocaleDateString('en-ZA')}</p>
+                            <p class="text-green-700">Location: ${userProfile.city}, ${userProfile.province}</p>
+                            <p class="text-green-700">Next billing: ${new Date(userProfile.joinDate.getTime() + 30*24*60*60*1000).toLocaleDateString('en-ZA')}</p>
+                        </div>
+
+                        <div class="bg-white border p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">Profile Information</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
+                                    <input type="text" value="${userProfile.displayName}" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                                    <input type="text" value="${userProfile.city}, ${userProfile.province}" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border p-6 rounded-xl">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">Notification Preferences</h3>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>New messages in channels I follow</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>Direct messages</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="mr-2">
+                                    <span>Expert announcements</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" checked class="mr-2">
+                                    <span>Location-based group notifications</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-red-50 border border-red-200 p-4 rounded-xl">
+                            <h4 class="font-semibold text-red-800 mb-2">Cancel Subscription</h4>
+                            <p class="text-red-700 text-sm mb-3">You'll lose access to community features at the end of your billing period.</p>
+                            <button onclick="cancelSubscription()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                Cancel Subscription
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Cancel subscription
+        function cancelSubscription() {
+            if (confirm('Are you sure you want to cancel your community subscription? You\'ll lose access to all community features at the end of your current billing period.')) {
+                alert('Your subscription has been cancelled. You\'ll continue to have access until your current billing period ends.');
+                closeProgramModal();
+            }
+        }
+
+        // Support selection function
+        function selectSupport(type, amount) {
+            if (type === 'expert') {
+                alert('Thank you for choosing Expert Guidance! Our team will contact you within 24 hours to schedule your first consultation and set up your personalized family digital safety plan.');
+            }
+        }
+
+        // Assessment function
+        function startAssessment() {
+            alert('Welcome to the DigiSafe Family Assessment! You\'ll be redirected to our secure assessment platform where you can complete evaluations for each family member. The assessment takes about 15 minutes per person and provides personalized recommendations.');
+        }
+
+        // Purchase guide function
+        function purchaseGuide(guideType, amount) {
+            const guideNames = {
+                'screen-time': 'Screen Time Mastery Guide',
+                'cyberbullying': 'Cyberbullying Response Kit',
+                'social-media': 'Social Media Safety Playbook',
+                'senior-safety': 'Senior Digital Safety Guide',
+                'gaming-safety': 'Gaming Safety Handbook',
+                'complete-bundle': 'Complete Family Bundle'
+            };
+            
+            const guideName = guideNames[guideType];
+            alert(`Thank you for purchasing the ${guideName}! You'll be redirected to our secure PayFast checkout to complete your R${amount} payment. After payment, you'll receive immediate download access and lifetime updates.`);
+        }
+
+        // Free resource download function
+        function downloadFreeResource(resourceType) {
+            const resourceNames = {
+                'basic-guide': 'Basic Parent Guide',
+                'family-agreement': 'Family Agreement Template',
+                'safety-checklist': 'Quick Safety Checklist'
+            };
+            
+            const resourceName = resourceNames[resourceType];
+            alert(`Great choice! Your ${resourceName} is being prepared for download. Please enter your email address to receive the free resource and unlock your bonus 15-minute expert consultation.`);
+        }
+
+        // Show upgrade function
+        function showUpgrade(upgradeType) {
+            const upgradeMessages = {
+                'parent-guide': 'Upgrade to our Complete Parent Guide (50 pages) with detailed strategies, real-world examples, and step-by-step action plans for just R149.',
+                'family-toolkit': 'Get our Complete Family Toolkit with 15+ customizable templates, contracts, and planning tools for R179.',
+                'security-toolkit': 'Upgrade to our Comprehensive Security Toolkit with advanced checklists, monitoring guides, and emergency protocols for R159.'
+            };
+            
+            const message = upgradeMessages[upgradeType];
+            if (confirm(`${message}\n\nWould you like to upgrade now?`)) {
+                scrollToSection('programs');
+            }
+        }
+
+        // Download starter pack function
+        function downloadStarterPack() {
+            alert('Excellent! Your SA Digital Safety Starter Pack is ready for download. Please provide your email to receive:\n\n• 15-page Digital Safety Guide\n• Emergency contacts list\n• Parental controls setup guide\n• Conversation starters\n• FREE 15-minute expert consultation (worth R150)\n\nYou\'ll also receive our weekly digital parenting tips for the first month.');
+        }
+
+        // Show program details function
+        function showProgramDetails(programType) {
+            const modal = document.getElementById('program-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            if (programType === 'toddlers') {
+                modalContent.innerHTML = `
+                    <div class="p-8">
+                        <!-- Header -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center">
+                                <div class="text-4xl mr-4">👶</div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Little Explorers (Ages 0-5)</h2>
+                                    <p class="text-gray-600">Content for Toddlers & Preschool</p>
+                                </div>
+                            </div>
+                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                        </div>
+
+                        <!-- Free Content Section -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">📚 Free Content</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <!-- Free Article 1 -->
+                                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-accent">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">Ages 3-5</span>
+                                        <span class="text-gray-500 text-sm">5 min read</span>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">First Device Safety for Little Ones</h4>
+                                    <p class="text-gray-600 mb-4">Simple rules for toddlers using tablets and phones safely with parents</p>
+                                    <button onclick="readFreeArticle('first-device-safety')" class="text-accent font-semibold hover:text-green-700">Read Article →</button>
+                                </div>
+
+                                <!-- Free Article 2 -->
+                                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-accent">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-semibold">Play & Learn</span>
+                                        <span class="text-gray-500 text-sm">4 min read</span>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Educational Apps for Toddlers</h4>
+                                    <p class="text-gray-600 mb-4">Parent-approved apps that teach letters, numbers, and colors safely</p>
+                                    <button onclick="readFreeArticle('educational-apps-toddlers')" class="text-accent font-semibold hover:text-green-700">Read Article →</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assessment Section -->
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">🎯 Complete Safety Assessment</h3>
+                            <p class="text-gray-600 mb-4">Get personalized content recommendations based on your family's needs</p>
+                            <button onclick="startAssessment()" class="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                                Start Free Assessment
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (programType === 'scholars') {
+                modalContent.innerHTML = `
+                    <div class="p-8">
+                        <!-- Header -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center">
+                                <div class="text-4xl mr-4">🎒</div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Smart Scholars (Ages 7-12)</h2>
+                                    <p class="text-gray-600">Content for Primary School Learners</p>
+                                </div>
+                            </div>
+                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                        </div>
+
+                        <!-- Free Content Section -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">📚 Free Content</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <!-- Free Article 1 -->
+                                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-accent">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">Ages 7-12</span>
+                                        <span class="text-gray-500 text-sm">8 min read</span>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Online Safety Rules for School Kids</h4>
+                                    <p class="text-gray-600 mb-4">Simple internet safety rules that primary school children can understand and follow</p>
+                                    <button onclick="readFreeArticle('online-safety-school-kids')" class="text-accent font-semibold hover:text-green-700">Read Article →</button>
+                                </div>
+
+                                <!-- Free Article 2 -->
+                                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-accent">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-semibold">Fun Learning</span>
+                                        <span class="text-gray-500 text-sm">6 min read</span>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Password Games for Kids</h4>
+                                    <p class="text-gray-600 mb-4">Turn password creation into a fun game that kids will remember and use</p>
+                                    <button onclick="readFreeArticle('password-games-kids')" class="text-accent font-semibold hover:text-green-700">Read Article →</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assessment Section -->
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">🎯 Complete Safety Assessment</h3>
+                            <p class="text-gray-600 mb-4">Get personalized content recommendations based on your family's needs</p>
+                            <button onclick="startAssessment()" class="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                                Start Free Assessment
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (programType === 'leaders') {
+                modalContent.innerHTML = `
+                    <div class="p-8">
+                        <!-- Header -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center">
+                                <div class="text-4xl mr-4">🎓</div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-gray-900">Digital Leaders (Ages 13-18)</h2>
+                                    <p class="text-gray-600">Content for Teenagers & Young Adults</p>
+                                </div>
+                            </div>
+                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                        </div>
+
+                        <!-- Free Content Section -->
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">📚 Free Content</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <!-- Free Article 1 -->
+                                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-accent">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">Ages 13-18</span>
+                                        <span class="text-gray-500 text-sm">10 min read</span>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">TikTok, Instagram & WhatsApp Safety</h4>
+                                    <p class="text-gray-600 mb-4">Real-world safety tips for the social media platforms SA teens use most</p>
+                                    <button onclick="readFreeArticle('sa-teen-social-media')" class="text-accent font-semibold hover:text-green-700">Read Article →</button>
+                                </div>
+
+                                <!-- Free Article 2 -->
+                                <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-accent">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-semibold">Future Ready</span>
+                                        <span class="text-gray-500 text-sm">12 min read</span>
+                                    </div>
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Your Digital Reputation Matters</h4>
+                                    <p class="text-gray-600 mb-4">How your online presence affects university applications and job opportunities in SA</p>
+                                    <button onclick="readFreeArticle('digital-reputation-teens')" class="text-accent font-semibold hover:text-green-700">Read Article →</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assessment Section -->
+                        <div class="bg-gray-50 p-6 rounded-xl">
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">🎯 Complete Safety Assessment</h3>
+                            <p class="text-gray-600 mb-4">Get personalized content recommendations based on your family's needs</p>
+                            <button onclick="startAssessment()" class="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                                Start Free Assessment
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close program modal
+        function closeProgramModal() {
+            const modal = document.getElementById('program-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('program-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProgramModal();
+            }
+        });
+
+        // Read free article function
+        function readFreeArticle(articleType) {
+            const articles = {
+                'first-device-safety': 'First Device Safety for Little Ones',
+                'educational-apps-toddlers': 'Educational Apps for Toddlers',
+                'online-safety-school-kids': 'Online Safety Rules for School Kids',
+                'password-games-kids': 'Password Games for Kids',
+                'sa-teen-social-media': 'TikTok, Instagram & WhatsApp Safety',
+                'digital-reputation-teens': 'Your Digital Reputation Matters'
+            };
+            
+            const articleName = articles[articleType];
+            alert(`Opening "${articleName}" - This free article provides expert guidance specifically for South African families. You'll learn practical tips and local resources to help your children develop healthy digital habits.`);
+        }
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! Our digital parenting experts will respond within 24 hours with personalized guidance for your family.');
+            this.reset();
+        });
+
+        // Add active state to navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-primary');
+                }
+            });
+        });
+
+        // Allow Enter key to send messages
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.matches('#community input[type="text"]') && isSubscribed) {
+                sendMessage();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9873299f478973c0',t:'MTc1OTIyOTQ2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

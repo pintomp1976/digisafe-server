@@ -1,0 +1,13 @@
+```yaml
+services:
+  - type: web
+    name: digisafe
+    env: node
+    plan: free
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+```
