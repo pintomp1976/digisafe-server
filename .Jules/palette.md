@@ -1,0 +1,3 @@
+## 2024-05-24 - [ARIA labels on Plain Text Icon Buttons]
+**Learning:** Using plain text symbols like '×' for close buttons can be misread by screen readers (often interpreted as "multiply" or "times") without proper `aria-label` attributes. It's a common accessibility issue where developers forget to add a label when an icon isn't an image or SVG.
+**Action:** Always ensure that any close button, whether it uses an SVG, icon font, or text symbol like '×', has a descriptive `aria-label="Close modal"` or similar attribute to convey its purpose to screen readers.
