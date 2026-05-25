@@ -1,0 +1,3 @@
+## 2026-05-25 - Focus State & ARIA Attributes for Icon Buttons
+**Learning:** Icon-only interactive elements in custom DOM structures (like the mobile menu button) need robust manual ARIA associations (`aria-expanded`, `aria-controls`) and a clear focus visible state, which wasn't originally considered in the mobile layout structure. Without these, screen reader and keyboard-only users lose context completely.
+**Action:** Ensure all non-text buttons receive explicit `aria-label` and dynamic `aria-expanded` bindings via JS if they control collapsible sections, along with `focus-visible` utility classes.
