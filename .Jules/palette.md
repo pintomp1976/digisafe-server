@@ -1,0 +1,3 @@
+## 2024-05-24 - Missing Input Label Associations
+**Learning:** The forms in this app (Contact Form and Subscription Modal) render labels without `for` attributes and inputs without corresponding `id` attributes. This consistently breaks screen reader association and prevents click-to-focus behavior across all forms.
+**Action:** Always ensure any new forms or inputs created explicitly link `<label for="id">` and `<input id="id">` to guarantee accessibility and better user experience.
