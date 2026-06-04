@@ -1,0 +1,3 @@
+## 2024-03-21 - Icon-Only Buttons Accessibility
+**Learning:** Found a common pattern in the app where icon-only elements (like the mobile menu toggle and social links) lack screen reader context. Tailwind's `focus-visible:` utility is effective for adding keyboard navigation focus states without breaking the visual design for mouse users.
+**Action:** When adding or reviewing icon-only buttons or links, always add descriptive `aria-label`s and `focus-visible:ring-2` to ensure proper keyboard and screen reader accessibility. Also ensure dynamic states like `aria-expanded` are toggled in JavaScript.
