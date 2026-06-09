@@ -129,8 +129,8 @@
                     </div>
                 </div>
                 <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded-md" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
@@ -1109,6 +1109,8 @@
         document.getElementById('mobile-menu-btn').addEventListener('click', function() {
             const mobileMenu = document.getElementById('mobile-menu');
             mobileMenu.classList.toggle('hidden');
+            const isExpanded = !mobileMenu.classList.contains('hidden');
+            this.setAttribute('aria-expanded', isExpanded);
         });
 
         // Smooth scrolling function
@@ -1154,7 +1156,7 @@
                 <div class="p-8">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-3xl font-bold text-gray-900">Join DigiSafe Community</h2>
-                        <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                        <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary rounded-md text-2xl" aria-label="Close dialog">×</button>
                     </div>
                     
                     <div class="bg-gradient-to-r from-primary to-secondary p-6 rounded-xl text-white mb-6">
@@ -1487,7 +1489,7 @@
                 <div class="p-8">
                     <div class="flex justify-between items-center mb-6">
                         <h2 class="text-3xl font-bold text-gray-900">Community Settings</h2>
-                        <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                        <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary rounded-md text-2xl" aria-label="Close dialog">×</button>
                     </div>
                     
                     <div class="space-y-6">
@@ -1634,7 +1636,7 @@
                                     <p class="text-gray-600">Content for Toddlers & Preschool</p>
                                 </div>
                             </div>
-                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary rounded-md text-2xl" aria-label="Close dialog">×</button>
                         </div>
 
                         <!-- Free Content Section -->
@@ -1687,7 +1689,7 @@
                                     <p class="text-gray-600">Content for Primary School Learners</p>
                                 </div>
                             </div>
-                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary rounded-md text-2xl" aria-label="Close dialog">×</button>
                         </div>
 
                         <!-- Free Content Section -->
@@ -1740,7 +1742,7 @@
                                     <p class="text-gray-600">Content for Teenagers & Young Adults</p>
                                 </div>
                             </div>
-                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 text-2xl">×</button>
+                            <button onclick="closeProgramModal()" class="text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary rounded-md text-2xl" aria-label="Close dialog">×</button>
                         </div>
 
                         <!-- Free Content Section -->
