@@ -1,0 +1,3 @@
+## 2024-03-24 - [Explicit Form Labels in Tailwind Views]
+**Learning:** Forms constructed using Tailwind CSS heavily rely on visual spacing (`mb-1`) and proximity to associate labels with inputs visually. However, this often leads developers to omit explicit `for` and `id` bindings, degrading screen reader accessibility and touch target size for mobile devices.
+**Action:** When working on generic Tailwind forms, explicitly check for and add `for` and `id` bindings for all labels and inputs, even when visually grouped within `div` containers.
