@@ -1,0 +1,3 @@
+## 2024-06-08 - Icon-only buttons lack ARIA labels and focus rings
+**Learning:** Found an accessibility issue pattern across this app where icon-only buttons (like the mobile menu hamburger and modal close "×" buttons) are missing `aria-label`s, rendering them unreadable by screen readers. They also lack keyboard focus indicators (`focus:outline-none focus:ring-2 focus:ring-primary rounded-md`), making them hard to use for keyboard navigators.
+**Action:** Established an accessible pattern for icon-only buttons combining `aria-label` with Tailwind focus ring utilities, plus toggling `aria-expanded` where appropriate (e.g. menus).
