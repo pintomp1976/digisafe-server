@@ -945,21 +945,21 @@
                     <form id="contact-form" class="space-y-4">
                         <div class="grid md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Parent/Guardian Name</label>
-                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Parent/Guardian Name</label>
+                                <input id="contact-name" type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Children's Ages</label>
-                                <input type="text" placeholder="e.g., 8, 12, 15" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <label for="contact-children-ages" class="block text-sm font-medium text-gray-700 mb-1">Children's Ages</label>
+                                <input id="contact-children-ages" type="text" placeholder="e.g., 8, 12, 15" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input id="contact-email" type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Province</label>
-                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <label for="contact-province" class="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                            <select id="contact-province" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                                 <option>Select Province</option>
                                 <option>Gauteng</option>
                                 <option>Western Cape</option>
@@ -973,8 +973,8 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">How can we help?</label>
-                            <textarea rows="4" required placeholder="Tell us about your digital parenting challenges or questions..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                            <label for="contact-help" class="block text-sm font-medium text-gray-700 mb-1">How can we help?</label>
+                            <textarea id="contact-help" rows="4" required placeholder="Tell us about your digital parenting challenges or questions..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
                         </div>
                         <button type="submit" class="w-full bg-primary text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
                             Send Message
@@ -1181,21 +1181,21 @@
                     <form id="subscription-form" class="space-y-4">
                         <div class="grid md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Parent Name</label>
+                                <label for="parent-name" class="block text-sm font-medium text-gray-700 mb-1">Parent Name</label>
                                 <input type="text" id="parent-name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
+                                <label for="display-name" class="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
                                 <input type="text" id="display-name" required placeholder="e.g., Sarah_JHB" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
                             <input type="email" id="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                         </div>
                         <div class="grid md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Province</label>
+                                <label for="province" class="block text-sm font-medium text-gray-700 mb-1">Province</label>
                                 <select id="province" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                                     <option value="">Select Province</option>
                                     <option value="gauteng">Gauteng</option>
@@ -1210,12 +1210,12 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">City/Town</label>
+                                <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City/Town</label>
                                 <input type="text" id="city" required placeholder="e.g., Johannesburg" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Children's Ages</label>
+                            <label for="children-ages" class="block text-sm font-medium text-gray-700 mb-1">Children's Ages</label>
                             <input type="text" id="children-ages" placeholder="e.g., 8, 12, 15" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
                         </div>
                         
@@ -1505,12 +1505,12 @@
                             <h3 class="text-xl font-semibold text-gray-900 mb-4">Profile Information</h3>
                             <div class="grid md:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
-                                    <input type="text" value="${userProfile.displayName}" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                    <label for="settings-display-name" class="block text-sm font-medium text-gray-700 mb-1">Display Name</label>
+                                    <input id="settings-display-name" type="text" value="${userProfile.displayName}" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
-                                    <input type="text" value="${userProfile.city}, ${userProfile.province}" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                    <label for="settings-location" class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                                    <input id="settings-location" type="text" value="${userProfile.city}, ${userProfile.province}" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
                                 </div>
                             </div>
                         </div>
