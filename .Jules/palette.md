@@ -1,0 +1,3 @@
+## 2024-06-16 - Explicit Form Control Bindings
+**Learning:** Found that some forms in the application rely on visual proximity for associating labels with inputs rather than explicit structural bindings (e.g. `for` and `id` attributes). This makes the form difficult to navigate using screen readers.
+**Action:** When updating forms or creating new ones, explicitly bind `<label>` elements to their corresponding `<input>`, `<select>`, or `<textarea>` elements using the `for` and `id` attributes.
