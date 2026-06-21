@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing explicit label associations in Tailwind templates
+**Learning:** Found a common pattern in the app's standard markup where layout structures rely heavily on visual proximity (e.g. wrapper divs with spacing via Tailwind) rather than explicit structural bindings (`id` and `for` attributes) between `<label>` and `<input>`/`<select>`/`<textarea>`. This breaks the expected accessibility tree for screen readers.
+**Action:** When implementing forms or adding fields, always explicitly bind labels and inputs via standard `for` and `id` attributes. Don't rely solely on visual grouping in Tailwind.
