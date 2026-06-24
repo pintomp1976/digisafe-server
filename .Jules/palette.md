@@ -1,0 +1,3 @@
+## 2024-06-24 - Explicit Label Associations in Forms
+**Learning:** The forms in this application sometimes rely only on visual proximity instead of proper structural association (`for` attribute on `<label>` pointing to the `id` of an input element). This causes forms to be inaccessible for screen readers.
+**Action:** When adding or updating forms and inputs in this codebase, explicitly associate labels with their respective form fields using matching `for` and `id` attributes.
